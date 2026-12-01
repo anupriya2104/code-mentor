@@ -21,5 +21,7 @@ jobs:
         run: pytest -q
       - name: Frontend renderer tests (XSS-safe Markdown)
         run: node --test tests/render.test.mjs
+      - name: Browser tests (Selenium, headless Chrome)
+        run: pytest -q -m e2e
       - name: No API keys in the repository
         run: "! grep -rE 'AIza[0-9A-Za-z_-]{30,}' --exclude-dir=.git ."

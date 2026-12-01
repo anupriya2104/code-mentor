@@ -88,8 +88,11 @@ Open http://localhost:8000. The API docs are at http://localhost:8000/api/docs.
 ```bash
 pip install -r requirements-dev.txt -r requirements-eval.txt
 pytest -q                               # API, guardrails and eval config (20 tests)
+pytest -q -m e2e                        # Selenium browser tests in headless Chrome (10 tests)
 node --test tests/render.test.mjs       # renderer cannot be used for XSS (6 tests)
 ```
+
+The browser tests start the real app with a scripted model in place of Gemini, so they need no API key. They check that answers render, off-topic questions get the refusal, HTML in a model answer is shown as text and never runs, errors are friendly, Enter and Shift+Enter behave, and the theme is remembered. Chrome needs to be installed; Selenium finds the matching driver.
 
 ## Project structure
 
@@ -104,7 +107,7 @@ frontend/
   script.js       calls the backend, theme, local stats
 prompts/          versioned system prompts and changelog
 eval/             32-case dataset and PromptBench config
-tests/            pytest and Node tests
+tests/            pytest, Selenium (tests/e2e) and Node tests
 ```
 
 ## Limitations
