@@ -1,0 +1,2 @@
+# PromptBench, the evaluation framework used in eval/
+promptbench-eval @ git+https://github.com/anupriya2104/promptbench.git
